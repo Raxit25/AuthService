@@ -1,20 +1,25 @@
 # AuthService
 
-A production-minded, stateless Authentication & Authorization Microservice built with Java and Spring Boot.This service acts as an identity provider within a microservice architecture, handling user registration, secure credential validation, JWT access token generation, and database-backed refresh token rotation.
+A production-minded, stateless Authentication & Authorization Microservice built with **Java** and **Spring Boot**. This service acts as an identity provider within a microservice architecture, handling user registration, secure credential validation, JWT access token generation, and database-backed refresh token rotation.
 
-# Technical Highlights 
-Stateless Token Security: Implements JWT-based authentication using custom filter chains (JwtAuthFilter) integrated into Spring Security.
-Refresh Token Lifecycle Management: Features database-persisted refresh tokens (RefreshTokenService, RefreshTokenRepository) allowing secure token regeneration and session management.
-Decoupled Architecture: Follows a clean multi-tier structure separating API Controllers, DTO request/response models, Domain Entities, Spring Data JPA Repositories, and Business Logic Services.
-Role-Based Access Control (RBAC): Supports granular user authorization mapped to UserInfo entities via user roles.
+## Technical Highlights
 
-# Tech Stack
-Language & Framework: Java, Spring Boot, Spring Security
-Authentication & Tokens: JSON Web Tokens (JWT), BCrypt Password Hashing
-Persistence & ORM: Spring Data JPA / Hibernate, Relational Database (H2 / PostgreSQL / MySQL)
-Data Transfer Objects: Jackson, Lombok (DTOs for requests and responses)
+* **Stateless Token Security:** Implements JWT-based authentication using custom filter chains (`JwtAuthFilter`) integrated into Spring Security.
+* **Refresh Token Lifecycle Management:** Features database-persisted refresh tokens (`RefreshTokenService`, `RefreshTokenRepository`) allowing secure token regeneration and session management.
+* **Decoupled Architecture:** Follows a clean multi-tier structure separating API Controllers, DTO request/response models, Domain Entities, Spring Data JPA Repositories, and Business Logic Services.
+* **Role-Based Access Control (RBAC):** Supports granular user authorization mapped to `UserInfo` entities via user roles.
 
-# Project Structure
+## Tech Stack
+
+* **Language & Framework:** Java, Spring Boot, Spring Security
+* **Authentication & Tokens:** JSON Web Tokens (JWT), BCrypt Password Hashing
+* **Persistence & ORM:** Spring Data JPA / Hibernate, Relational Database (H2 / PostgreSQL / MySQL)
+* **Data Transfer Objects:** Jackson, Lombok (DTOs for requests and responses)
+
+## Project Structure
+
+```text
+src/main/java/org/example/
 ├── App.java                         # Spring Boot Application Entry Point
 ├── auth/                            # Security Configuration & Filters
 │   ├── JwtAuthFilter.java           # Intercepts requests & validates JWT tokens
@@ -42,5 +47,3 @@ Data Transfer Objects: Jackson, Lombok (DTOs for requests and responses)
     ├── RefreshTokenService.java     # Creation, rotation, and verification of refresh tokens
     ├── CustomUserDetails.java       # UserDetails implementation for Spring Security
     └── UserDetailsServiceImpl.java  # Custom UserDetailsService loading user data
-
-
